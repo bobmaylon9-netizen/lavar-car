@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lava Prime Cuiabá | Lava Jato Premium</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{background:#0e0e0e;color:#fff}
+
+/* LOGO */
+.logo{
+display:flex;align-items:center;gap:10px;font-size:26px;font-weight:700
+}
+.logo svg{width:40px}
+
+/* HEADER */
+header{
+background:url('https://images.unsplash.com/photo-1601924582975-7e1f3b84bbd7') center/cover;
+height:90vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+padding:40px;
+position:relative
+}
+header::after{
+content:"";
+position:absolute;top:0;left:0;width:100%;height:100%;
+background:rgba(0,0,0,.6)
+}
+.header-content{position:relative;max-width:600px}
+.header-content h1{font-size:48px}
+.header-content p{margin:15px 0;font-size:18px}
+.btn{
+background:#00ffcc;color:#000;padding:14px 30px;
+border:none;border-radius:30px;font-weight:600;
+cursor:pointer
+}
+
+/* SECTIONS */
+section{padding:80px 10%}
+h2{text-align:center;margin-bottom:50px;font-size:36px}
+
+/* SERVICES */
+.services{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:30px
+}
+.service{
+background:#1b1b1b;border-radius:20px;overflow:hidden;
+box-shadow:0 10px 30px rgba(0,0,0,.5)
+}
+.service img{width:100%;height:180px;object-fit:cover}
+.service div{padding:20px}
+.service button{
+margin-top:15px;width:100%;padding:10px;
+border:none;border-radius:20px;background:#00ffcc;font-weight:600
+}
+
+/* CART */
+.cart{
+position:fixed;left:20px;top:50%;
+transform:translateY(-50%);
+background:#1b1b1b;
+padding:20px;border-radius:20px;width:260px;
+box-shadow:0 0 20px rgba(0,0,0,.6)
+}
+.cart h3{text-align:center;margin-bottom:10px}
+.cart ul{list-style:none;font-size:14px}
+.cart button{
+margin-top:10px;width:100%;padding:10px;
+border:none;border-radius:20px;background:#00ffcc;font-weight:600
+}
+
+/* FORM */
+form{
+max-width:500px;margin:auto;
+display:flex;flex-direction:column;gap:15px
+}
+input{
+padding:14px;border-radius:20px;border:none
+}
+
+/* TESTIMONIALS */
+.testimonials{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:30px
+}
+.testimonial{
+background:#1b1b1b;padding:30px;border-radius:20px
+}
+
+/* FOOTER */
+footer{
+background:#000;padding:40px;text-align:center;font-size:14px
+}
+
+/* WHATSAPP */
+.whatsapp{
+position:fixed;bottom:20px;right:20px;
+background:#25D366;width:60px;height:60px;
+border-radius:50%;display:flex;align-items:center;justify-content:center;
+font-size:28px;color:#fff;text-decoration:none
+}
+</style>
+</head>
+
+<body>
+
+<!-- CART -->
+<div class="cart">
+<h3>Carrinho (<span id="count">0</span>)</h3>
+<ul id="cartList"></ul>
+<button onclick="scrollToForm()">Finalizar</button>
+</div>
+
+<!-- HEADER -->
+<header>
+<div class="header-content">
+<div class="logo">
+<svg viewBox="0 0 64 64" fill="#00ffcc">
+<path d="M32 2L6 18v28l26 16 26-16V18L32 2z"/>
+</svg>
+Lava Prime
+</div>
+<h1>Lava Jato Premium em Cuiabá</h1>
+<p>Cuidado extremo, brilho absoluto e atendimento profissional.</p>
+<button class="btn" onclick="scrollToServices()">Agendar Agora</button>
+</div>
+</header>
+
+<!-- SERVICES -->
+<section id="services">
+<h2>Nossos Serviços</h2>
+<div class="services">
+<script>
+const services = [
+["Lavagem Completa","https://images.unsplash.com/photo-1607860108855-64acf2078ed9"],
+["Lavagem Técnica","https://images.unsplash.com/photo-1520342868574-5fa3804e551c"],
+["Higienização Interna","https://images.unsplash.com/photo-1619682817481-e994891cd1f5"],
+["Polimento","https://images.unsplash.com/photo-1503376780353-7e6692767b70"],
+["Cristalização","https://images.unsplash.com/photo-1542362567-b07e54358753"],
+["Motor Detalhado","https://images.unsplash.com/photo-1583267746897-2cf415887172"]
+];
+document.write(services.map(s=>`
+<div class="service">
+<img src="${s[1]}">
+<div>
+<h3>${s[0]}</h3>
+<p>Serviço profissional com máximo cuidado.</p>
+<button onclick="addService('${s[0]}')">Adicionar</button>
+</div>
+</div>
+`).join(""));
+</script>
+</div>
+</section>
+
+<!-- FORM -->
+<section id="form">
+<h2>Agendamento</h2>
+<form onsubmit="sendWhats(event)">
+<input id="name" placeholder="Nome" required>
+<input id="phone" placeholder="Telefone" required>
+<input id="date" type="date" required>
+<button class="btn">Confirmar Agendamento</button>
+</form>
+</section>
+
+<!-- TESTIMONIALS -->
+<section>
+<h2>Depoimentos</h2>
+<div class="testimonials">
+<div class="testimonial">⭐⭐⭐⭐⭐ Serviço impecável!</div>
+<div class="testimonial">⭐⭐⭐⭐⭐ Meu carro saiu novo.</div>
+<div class="testimonial">⭐⭐⭐⭐⭐ Atendimento top!</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+📍 Cuiabá - MT <br>
+Lava Prime © 2026
+</footer>
+
+<a class="whatsapp" href="https://wa.me/message/GFJ7SFMFDNSGG1" target="_blank">💬</a>
+
+<script>
+let cart=[];
+function addService(s){
+cart.push(s);
+updateCart();
+}
+function updateCart(){
+document.getElementById("count").innerText=cart.length;
+document.getElementById("cartList").innerHTML=cart.map(i=>`<li>✔ ${i}</li>`).join("");
+}
+function sendWhats(e){
+e.preventDefault();
+let msg=`Olá, meu nome é ${name.value}. Quero os serviços: ${cart.join(", ")}. Data: ${date.value}`;
+window.location.href="https://wa.me/message/GFJ7SFMFDNSGG1?text="+encodeURIComponent(msg);
+}
+function scrollToForm(){document.getElementById("form").scrollIntoView({behavior:"smooth"})}
+function scrollToServices(){document.getElementById("services").scrollIntoView({behavior:"smooth"})}
+</script>
+
+</body>
+</html>
